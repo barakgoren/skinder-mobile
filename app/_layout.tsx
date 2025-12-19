@@ -11,21 +11,15 @@ import {
 import { Link, Slot, SplashScreen, Stack } from "expo-router";
 import { useFonts } from "expo-font";
 import "../global.css";
-import { useEffect } from "react";
+import { useEffect, ReactNode } from "react";
 import AppName from "../components/AppName";
 import { Redirect, Tabs } from "expo-router";
-import { icons } from "../constants";
-import Icons from "react-native-vector-icons/Ionicons";
+import { Ionicons, FontAwesome } from "@expo/vector-icons";
 import ModalContainer from "../components/Modal";
 import { usePopupStore } from "../@core/store/popup.store";
-import Entypo from "react-native-vector-icons/Entypo";
-import Fa from "react-native-vector-icons/FontAwesome";
-import Ion from "react-native-vector-icons/Ionicons";
-
-SplashScreen.preventAutoHideAsync();
 
 type TabIconProps = {
-  icon: any;
+  icon: ReactNode;
   color: string;
   name: string;
   focused: boolean;
@@ -95,77 +89,26 @@ export default function App() {
             },
             headerRight: () => {
               return (
-                <View className="w-10 mb-3">
-                  <Link href="profile/index">
-                    <TouchableOpacity onPress={toggle} activeOpacity={0.7}>
-                      <Icons name="person" size={24} color="#6ae4e1" />
-                    </TouchableOpacity>
-                  </Link>
-                </View>
+                  <View className="w-10 mb-3">
+                    <Link href="profile/index">
+                      <TouchableOpacity onPress={toggle} activeOpacity={0.7}>
+                        <Ionicons name="person" size={24} color="#6ae4e1" />
+                      </TouchableOpacity>
+                    </Link>
+                  </View>
               );
             },
             tabBarIcon: ({ color, focused }) => (
               <TabIcon
                 icon={
                   focused ? (
-                    <Ion name="home" size={24} color={color} />
+                    <Ionicons name="home" size={24} color={color} />
                   ) : (
-                    <Ion name="home-outline" size={24} color={color} />
+                    <Ionicons name="home-outline" size={24} color={color} />
                   )
                 }
                 color={color}
                 name="Home"
-                focused={focused}
-              />
-            ),
-          }}
-        />
-        <Tabs.Screen
-          name="(search)"
-          options={{
-            title: "Search",
-            headerShown: false,
-            tabBarIcon: ({ color, focused }) => (
-              <TabIcon
-                icon={ focused ? <Ion name="search" size={26} color={color} /> : <Ion name="search-outline" size={26} color={color} />}
-                color={color}
-                name="Search"
-                focused={focused}
-              />
-            ),
-          }}
-        />
-
-        <Tabs.Screen
-          name="(map)"
-          options={{
-            title: "Map",
-            headerShown: false,
-            headerStyle: {
-              backgroundColor: "#141f2a", // Customize the background color
-            },
-            headerTintColor: "#fff", // Customize the text color
-            headerTitle: () => {
-              return <AppName className="font-pbold text-2xl" />;
-            },
-            headerRight: () => {
-              return (
-                <View className="w-10 mb-3">
-                  <Icons name="edit" size={24} color="#fff" />
-                </View>
-              );
-            },
-            tabBarIcon: ({ color, focused }) => (
-              <TabIcon
-                icon={
-                  focused ? (
-                    <Fa name="map" size={24} color={color} />
-                  ) : (
-                    <Fa name="map-o" size={24} color={color} />
-                  )
-                }
-                color={color}
-                name="Map"
                 focused={focused}
               />
             ),
@@ -178,7 +121,7 @@ export default function App() {
             headerShown: false,
             tabBarIcon: ({ color, focused }) => (
               <TabIcon
-                icon={focused ? <Icons name="person" size={24} color={color} /> : <Icons name="person-outline" size={24} color={color} />}
+                icon={focused ? <Ionicons name="person" size={24} color={color} /> : <Ionicons name="person-outline" size={24} color={color} />}
                 color={color}
                 name="Profile"
                 focused={focused}
